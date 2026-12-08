@@ -37,6 +37,38 @@
 			path = QuickLookExtension;
 			sourceTree = "<group>";
 		};
+		IOS000000000000000000A1 /* iOS */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				IOS000000000000000000E1 /* Exceptions for "FlickView-iOS" */,
+			);
+			explicitFileTypes = {};
+			explicitFolders = (
+				Samples,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		IOS000000000000000000A2 /* iOSShare */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				IOS000000000000000000E2 /* Exceptions for "FlickView-iOS-Share" */,
+			);
+			explicitFileTypes = {};
+			explicitFolders = ();
+			path = iOSShare;
+			sourceTree = "<group>";
+		};
+		IOS000000000000000000A3 /* iOSQuickLook */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				IOS000000000000000000E3 /* Exceptions for "FlickView-iOS-Preview" */,
+			);
+			explicitFileTypes = {};
+			explicitFolders = ();
+			path = iOSQuickLook;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -47,12 +79,51 @@
 			);
 			target = CF00000000000000000001B1 /* FlickViewQuickLook */;
 		};
+		IOS000000000000000000E1 /* Exceptions for "FlickView-iOS" */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = IOS000000000000000000F1 /* FlickView-iOS */;
+		};
+		IOS000000000000000000E2 /* Exceptions for "FlickView-iOS-Share" */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = IOS000000000000000000F2 /* FlickView-iOS-Share */;
+		};
+		IOS000000000000000000E3 /* Exceptions for "FlickView-iOS-Preview" */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = IOS000000000000000000F3 /* FlickView-iOS-Preview */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXBuildFile section */
 		CF00000000000000000001BB /* FlickViewQuickLook.appex in Embed App Extensions */ = {
 			isa = PBXBuildFile;
 			fileRef = CF00000000000000000001A2 /* FlickViewQuickLook.appex */;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		IOS000000000000000000C1 /* FlickViewShare.appex in Embed Foundation Extensions */ = {
+			isa = PBXBuildFile;
+			fileRef = IOS000000000000000000P2 /* FlickViewShare.appex */;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		IOS000000000000000000C2 /* FlickViewPreview.appex in Embed Foundation Extensions */ = {
+			isa = PBXBuildFile;
+			fileRef = IOS000000000000000000P3 /* FlickViewPreview.appex */;
 			settings = {
 				ATTRIBUTES = (
 					RemoveHeadersOnCopy,
@@ -69,6 +140,20 @@
 			remoteGlobalIDString = CF00000000000000000001B1;
 			remoteInfo = FlickViewQuickLook;
 		};
+		IOS000000000000000000C4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CF00000000000000000000F5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = IOS000000000000000000F2;
+			remoteInfo = "FlickView-iOS-Share";
+		};
+		IOS000000000000000000C5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CF00000000000000000000F5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = IOS000000000000000000F3;
+			remoteInfo = "FlickView-iOS-Preview";
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -83,6 +168,18 @@
 			name = "Embed App Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		IOS000000000000000000C3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				IOS000000000000000000C1 /* FlickViewShare.appex in Embed Foundation Extensions */,
+				IOS000000000000000000C2 /* FlickViewPreview.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -90,6 +187,11 @@
 		CF00000000000000000000B2 /* FlickView.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FlickView.entitlements; sourceTree = "<group>"; };
 		CF00000000000000000000B3 /* FlickView.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FlickView.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CF00000000000000000001A2 /* FlickViewQuickLook.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FlickViewQuickLook.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		IOS000000000000000000P1 /* FlickView.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FlickView.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		IOS000000000000000000P2 /* FlickViewShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FlickViewShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		IOS000000000000000000P3 /* FlickViewPreview.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FlickViewPreview.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		IOS000000000000000000N1 /* FlickView-iOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "FlickView-iOS.entitlements"; sourceTree = "<group>"; };
+		IOS000000000000000000N2 /* FlickView-iOS-Share.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "FlickView-iOS-Share.entitlements"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -105,6 +207,27 @@
 			files = ();
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		IOS000000000000000000W1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		IOS000000000000000000W2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		IOS000000000000000000W3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -113,7 +236,12 @@
 				children = (
 					CF00000000000000000000A3 /* macOS */,
 					CF00000000000000000001A1 /* QuickLookExtension */,
+					IOS000000000000000000A1 /* iOS */,
+					IOS000000000000000000A2 /* iOSShare */,
+					IOS000000000000000000A3 /* iOSQuickLook */,
 					CF00000000000000000000A5 /* Resources */,
+					IOS000000000000000000N1 /* FlickView-iOS.entitlements */,
+					IOS000000000000000000N2 /* FlickView-iOS-Share.entitlements */,
 					CF00000000000000000000B1 /* Info.plist */,
 					CF00000000000000000000B2 /* FlickView.entitlements */,
 					CF00000000000000000000E1 /* Products */,
@@ -125,6 +253,9 @@
 				children = (
 					CF00000000000000000000B3 /* FlickView.app */,
 					CF00000000000000000001A2 /* FlickViewQuickLook.appex */,
+					IOS000000000000000000P1 /* FlickView.app */,
+					IOS000000000000000000P2 /* FlickViewShare.appex */,
+					IOS000000000000000000P3 /* FlickViewPreview.appex */,
 				);
 				name = Products;
 				sourceTree = "<group>";
@@ -175,6 +306,73 @@
 			productReference = CF00000000000000000001A2 /* FlickViewQuickLook.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		IOS000000000000000000F1 /* FlickView-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = IOS000000000000000000L1 /* Build configuration list for PBXNativeTarget "FlickView-iOS" */;
+			buildPhases = (
+				IOS000000000000000000S1 /* Sources */,
+				IOS000000000000000000W1 /* Frameworks */,
+				IOS000000000000000000R1 /* Resources */,
+				IOS000000000000000000C3 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				IOS000000000000000000C6 /* PBXTargetDependency */,
+				IOS000000000000000000C7 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				CF00000000000000000000A2 /* SharedCore */,
+				CF00000000000000000000A5 /* Resources */,
+				IOS000000000000000000A1 /* iOS */,
+			);
+			name = "FlickView-iOS";
+			productName = FlickView;
+			productReference = IOS000000000000000000P1 /* FlickView.app */;
+			productType = "com.apple.product-type.application";
+		};
+		IOS000000000000000000F2 /* FlickView-iOS-Share */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = IOS000000000000000000L2 /* Build configuration list for PBXNativeTarget "FlickView-iOS-Share" */;
+			buildPhases = (
+				IOS000000000000000000S2 /* Sources */,
+				IOS000000000000000000W2 /* Frameworks */,
+				IOS000000000000000000R2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				IOS000000000000000000A2 /* iOSShare */,
+			);
+			name = "FlickView-iOS-Share";
+			productName = FlickViewShare;
+			productReference = IOS000000000000000000P2 /* FlickViewShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		IOS000000000000000000F3 /* FlickView-iOS-Preview */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = IOS000000000000000000L3 /* Build configuration list for PBXNativeTarget "FlickView-iOS-Preview" */;
+			buildPhases = (
+				IOS000000000000000000S3 /* Sources */,
+				IOS000000000000000000W3 /* Frameworks */,
+				IOS000000000000000000R3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				CF00000000000000000000A2 /* SharedCore */,
+				CF00000000000000000000A5 /* Resources */,
+				IOS000000000000000000A3 /* iOSQuickLook */,
+			);
+			name = "FlickView-iOS-Preview";
+			productName = FlickViewPreview;
+			productReference = IOS000000000000000000P3 /* FlickViewPreview.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -189,6 +387,15 @@
 						CreatedOnToolsVersion = 16.0;
 					};
 					CF00000000000000000001B1 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					IOS000000000000000000F1 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					IOS000000000000000000F2 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					IOS000000000000000000F3 = {
 						CreatedOnToolsVersion = 16.0;
 					};
 				};
@@ -210,6 +417,9 @@
 			targets = (
 				CF00000000000000000000F1 /* FlickView */,
 				CF00000000000000000001B1 /* FlickViewQuickLook */,
+				IOS000000000000000000F1 /* FlickView-iOS */,
+				IOS000000000000000000F2 /* FlickView-iOS-Share */,
+				IOS000000000000000000F3 /* FlickView-iOS-Preview */,
 			);
 		};
 /* End PBXProject section */
@@ -227,6 +437,27 @@
 			files = ();
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		IOS000000000000000000S1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		IOS000000000000000000S2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		IOS000000000000000000S3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXResourcesBuildPhase section */
@@ -242,6 +473,27 @@
 			files = ();
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		IOS000000000000000000R1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		IOS000000000000000000R2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		IOS000000000000000000R3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -249,6 +501,16 @@
 			isa = PBXTargetDependency;
 			target = CF00000000000000000001B1 /* FlickViewQuickLook */;
 			targetProxy = CF00000000000000000001BA /* PBXContainerItemProxy */;
+		};
+		IOS000000000000000000C6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = IOS000000000000000000F2 /* FlickView-iOS-Share */;
+			targetProxy = IOS000000000000000000C4 /* PBXContainerItemProxy */;
+		};
+		IOS000000000000000000C7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = IOS000000000000000000F3 /* FlickView-iOS-Preview */;
+			targetProxy = IOS000000000000000000C5 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -408,6 +670,164 @@
 			};
 			name = Release;
 		};
+		IOS000000000000000000D1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = QRPFDB554M;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				MARKETING_VERSION = 0.5.0;
+
+				CODE_SIGN_ENTITLEMENTS = "FlickView-iOS.entitlements";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = iOS/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FlickView;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jonnyca.flickview;
+				PRODUCT_NAME = FlickView;
+			};
+			name = Debug;
+		};
+		IOS000000000000000000D2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = QRPFDB554M;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				MARKETING_VERSION = 0.5.0;
+
+				CODE_SIGN_ENTITLEMENTS = "FlickView-iOS.entitlements";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = iOS/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FlickView;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jonnyca.flickview;
+				PRODUCT_NAME = FlickView;
+			};
+			name = Release;
+		};
+		IOS000000000000000000D3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = QRPFDB554M;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				MARKETING_VERSION = 0.5.0;
+
+				CODE_SIGN_ENTITLEMENTS = "FlickView-iOS-Share.entitlements";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iOSShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jonnyca.flickview.Share;
+				PRODUCT_NAME = FlickViewShare;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		IOS000000000000000000D4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = QRPFDB554M;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				MARKETING_VERSION = 0.5.0;
+
+				CODE_SIGN_ENTITLEMENTS = "FlickView-iOS-Share.entitlements";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iOSShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jonnyca.flickview.Share;
+				PRODUCT_NAME = FlickViewShare;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		IOS000000000000000000D5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = QRPFDB554M;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				MARKETING_VERSION = 0.5.0;
+
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iOSQuickLook/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jonnyca.flickview.QuickLookPreview;
+				PRODUCT_NAME = FlickViewPreview;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		IOS000000000000000000D6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = QRPFDB554M;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				MARKETING_VERSION = 0.5.0;
+
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iOSQuickLook/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jonnyca.flickview.QuickLookPreview;
+				PRODUCT_NAME = FlickViewPreview;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -425,6 +845,33 @@
 			buildConfigurations = (
 				CF00000000000000000001BC /* Debug */,
 				CF00000000000000000001BD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		IOS000000000000000000L1 /* Build configuration list for PBXNativeTarget "FlickView-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				IOS000000000000000000D1 /* Debug */,
+				IOS000000000000000000D2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		IOS000000000000000000L2 /* Build configuration list for PBXNativeTarget "FlickView-iOS-Share" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				IOS000000000000000000D3 /* Debug */,
+				IOS000000000000000000D4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		IOS000000000000000000L3 /* Build configuration list for PBXNativeTarget "FlickView-iOS-Preview" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				IOS000000000000000000D5 /* Debug */,
+				IOS000000000000000000D6 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

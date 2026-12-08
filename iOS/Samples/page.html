@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>本地页面</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>本地页面（CSS + fetch 测试）</h1>
+<p id="fetch-result">pending</p>
+<p id="css-marker">如果这段文字是绿色，说明本地 CSS 生效。</p>
+<script>
+fetch('data.json')
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    document.getElementById('fetch-result').textContent =
+      'fetch-ok:' + d.title + ':' + d.count;
+  })
+  .catch(function (e) {
+    document.getElementById('fetch-result').textContent = 'fetch-fail:' + e;
+  });
+</script>
+</body>
+</html>

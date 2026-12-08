@@ -1,0 +1,23 @@
+{
+  "name": "flickview-sample",
+  "version": "0.1.0",
+  "renderers": [
+    {"ext": "md", "engine": "WKWebView", "offline": true},
+    {"ext": "html", "engine": "WKWebView", "offline": true},
+    {"ext": "png", "engine": "native", "offline": true},
+    {"ext": "json", "engine": "native", "offline": true}
+  ],
+  "config": {
+    "dark": true,
+    "pageSize": 3,
+    "tags": ["键盘优先", "只读", "零配置"],
+    "limits": null
+  },
+  "metrics": {
+    "files": 1000,
+    "memoryBudgetMB": 150,
+    "coldStartMs": 1000,
+    "ratio": 0.75,
+    "enabled": false
+  }
+}

@@ -1,0 +1,9 @@
+diff --git a/src/auth.ts b/src/auth.ts
+--- a/src/auth.ts
++++ b/src/auth.ts
+@@ -1,4 +1,4 @@
+-const SESSION_DAYS = 7;
++const SESSION_DAYS = 30;
+ export async function verifyCode(phone: string, code: string) {
+-  const saved = await cache.get(phone);
++  const saved = await redis.get(`sms:${phone}`);

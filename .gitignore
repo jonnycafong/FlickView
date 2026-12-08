@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+# Swift Package Manager
+.swiftpm/
+.build/
+
+# Test artifacts
+*.probe.log
+.worktrees/
+
+# Build distribution and local credentials
+dist/
+*.dmg
+*.pkg
+*.p12
+*.mobileprovision
+.env
+.env.*

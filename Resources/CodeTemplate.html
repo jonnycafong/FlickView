@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" id="hl-dark" href="github-dark.min.css">
+<link rel="stylesheet" id="hl-light" href="github-light.min.css" disabled>
+<script src="highlight.min.js"></script>
+<style>
+  html[data-theme="dark"] { --bg: #0d1117; --text: #e6edf3; --gutter: #6e7681; --add: rgba(46,160,67,.18); --del: rgba(248,81,73,.18); --banner: #3a2f12; --banner-text: #f2cc60; }
+  html[data-theme="light"] { --bg: #ffffff; --text: #1f2328; --gutter: #8c959f; --add: #e6ffec; --del: #ffebe9; --banner: #fff8c5; --banner-text: #7d4e00; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  .banner { display: none; padding: 6px 14px; background: var(--banner); color: var(--banner-text); font: 12px -apple-system, "PingFang SC", sans-serif; }
+  .banner.show { display: block; }
+  #code { font: 12.5px/1.6 Menlo, SFMono-Regular, monospace; padding: 14px 0 24px; }
+  .line { display: flex; white-space: pre; min-height: 1.6em; }
+  .line .n { flex: none; width: 3.6em; padding-right: 1em; text-align: right; color: var(--gutter); user-select: none; }
+  .line .t { flex: 1; padding-right: 16px; }
+  .line.add { background: var(--add); }
+  .line.del { background: var(--del); }
+  .hljs { background: transparent !important; }
+</style>
+</head>
+<body>
+<div class="banner" id="banner">文件较大，仅显示前 2MB</div>
+<div id="code" class="hljs"></div>
+<script>
+window.flickviewCode = (function () {
+  function post(message) {
+    try { window.webkit.messageHandlers.flickview.postMessage(message); } catch (e) {}
+  }
+  function escapeHTML(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function setTheme(theme) {
+    if (!theme) return;
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('hl-dark').disabled = (theme === 'light');
+    document.getElementById('hl-light').disabled = (theme !== 'light');
+  }
+  // 高亮结果按行切分：跨行的 <span> 在行尾闭合、下一行重新打开
+  function splitLines(html) {
+    var out = [], open = [];
+    html.split('\n').forEach(function (line) {
+      var prefix = open.join('');
+      var re = /<span[^>]*>|<\/span>/g, m;
+      while ((m = re.exec(line))) {
+        if (m[0] === '</span>') open.pop(); else open.push(m[0]);
+      }
+      out.push(prefix + line + '</span>'.repeat(open.length));
+    });
+    return out;
+  }
+  function render(text, language, theme, truncated) {
+    try {
+      setTheme(theme);
+      document.getElementById('banner').classList.toggle('show', !!truncated);
+      var html;
+      if (language && window.hljs && hljs.getLanguage(language)) {
+        html = hljs.highlight(text, { language: language, ignoreIllegals: true }).value;
+      } else {
+        html = escapeHTML(text);
+      }
+      var raw = text.split('\n');
+      var isDiff = language === 'diff';
+      var lines = splitLines(html).map(function (h, i) {
+        var cls = 'line';
+        if (isDiff) {
+          var r = raw[i] || '';
+          if (r[0] === '+' && r.indexOf('+++') !== 0) cls += ' add';
+          else if (r[0] === '-' && r.indexOf('---') !== 0) cls += ' del';
+        }
+        return '<div class="' + cls + '"><span class="n">' + (i + 1) + '</span><span class="t">' + h + '</span></div>';
+      });
+      document.getElementById('code').innerHTML = lines.join('');
+      post({ type: 'renderDone' });
+    } catch (e) {
+      post({ type: 'renderError', message: String(e) });
+    }
+  }
+  // 单击（非选择文本）上报给外壳：iOS 用于显隐工具栏
+  document.addEventListener('click', function (e) {
+    if (e.detail !== 1 || String(window.getSelection())) return;
+    post({ type: 'contentClick', side: e.clientX < window.innerWidth / 2 ? 'left' : 'right' });
+  });
+  return { render: render, setTheme: setTheme };
+})();
+</script>
+</body>
+</html>
